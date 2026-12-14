@@ -1,0 +1,25 @@
+// =============================================================================
+//  hw_tofprobe.cst -- VB22B I2C probe
+//
+//  SCL / SDA are open drain.  EXTERNAL 4.7k pull-ups to +3V3 are required:
+//  the internal pull-ups are far too weak for 100 kHz with breadboard wiring.
+//  Put 330 R in series with each line: the module idles them near 3.7 V.
+//
+//      SCL -> AB22  J8-10   (module pin 1, yellow)
+//      SDA -> Y21   J8-11   (module pin 2, green)
+//      3V3 -> J8-1/2        (module pin 3, red)
+//      GND -> J8-3/4        (module pin 4, black)
+//      TX  -> P19   J9-11   (to USB-TTL RX, 115200 8N1)
+// =============================================================================
+
+IO_LOC  "clk" V22;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "uart_tx_pin" P19;
+IO_PORT "uart_tx_pin" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC  "scl_pin" AB22;
+IO_PORT "scl_pin" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+IO_LOC  "sda_pin" Y21;
+IO_PORT "sda_pin" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;

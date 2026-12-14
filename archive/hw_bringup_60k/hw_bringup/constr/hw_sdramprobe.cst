@@ -1,0 +1,61 @@
+// =============================================================================
+//  hw_sdramprobe.cst -- does J13 (SDRAM0 breakout) reach the FPGA on the 60K?
+//
+//  J13 is a 2x20 2.54 mm header.  From dock schematic sheet 19/21:
+//    pins 1..10, 13..40 = SDRAM0 signals ; pin 11 = 5V_Peripheral ; pin 12 = GND
+//  Then net -> ball from tang_mega_60K_pins.cst.
+//
+//  All 13 RTL input bits are constrained here, so nothing is auto-placed:
+//      bit  J13 pin  net          ball
+//       0     1       SDRAM0_D0    E14
+//       1     2       SDRAM0_D1    E13
+//       2     3       SDRAM0_D2    C15
+//       3     4       SDRAM0_D3    C14
+//       4     5       SDRAM0_D4    B13
+//       5     6       SDRAM0_D5    C13
+//       6     7       SDRAM0_D6    A14
+//       7     8       SDRAM0_D7    A13   (vendor also calls this sdram_dq[7];
+//                                          dock schematic also names A13 as
+//                                          FPGA_UART.TX - input-only here, safe)
+//       8     9       SDRAM0_D15   B16
+//       9    10       SDRAM0_D14   B15
+//      10    13       SDRAM0_D13   A16
+//      11    14       SDRAM0_D12   A15
+//      12    15       SDRAM0_D11   A20
+//
+//  Telemetry TX stays on P19 (J9-11), so the S1 tooling works unchanged.
+//  NEVER touch J13 pin 11 (5 V) or pin 12 (GND) with a signal wire.
+// =============================================================================
+
+IO_LOC  "clk" V22;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "uart_tx_pin" P19;
+IO_PORT "uart_tx_pin" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC  "pin[0]"  E14;
+IO_PORT "pin[0]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[1]"  E13;
+IO_PORT "pin[1]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[2]"  C15;
+IO_PORT "pin[2]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[3]"  C14;
+IO_PORT "pin[3]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[4]"  B13;
+IO_PORT "pin[4]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[5]"  C13;
+IO_PORT "pin[5]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[6]"  A14;
+IO_PORT "pin[6]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[7]"  A13;
+IO_PORT "pin[7]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[8]"  B16;
+IO_PORT "pin[8]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[9]"  B15;
+IO_PORT "pin[9]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[10]" A16;
+IO_PORT "pin[10]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[11]" A15;
+IO_PORT "pin[11]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "pin[12]" A20;
+IO_PORT "pin[12]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;

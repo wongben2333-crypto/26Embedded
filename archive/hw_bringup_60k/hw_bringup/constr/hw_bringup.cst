@@ -1,0 +1,50 @@
+// =============================================================================
+//  hw_bringup.cst -- S1 pin-walk bitstream constraints
+//  Device: GW5AT-LV60PG484AC1/I0 (Tang Mega 60K, device version B)
+//
+//  All pins are 3.3 V.  Inputs carry PULL_MODE=UP so an unconnected pin reads 1
+//  and the walk test sees a clean falling edge when the operator shorts to GND.
+//
+//  J8 = PMOD1 (2x6): 1,2 = +3V3   3,4 = GND   5..12 = IO
+//  J9 = PMOD0 (2x6): 1,2 = +3V3   3,4 = GND   5..12 = IO
+//  J9 pin 10 (U21) is a CPU/SSPI ball and MUST NOT be used.
+//  J8 pin 12 (Y22) is reserved by the existing design (key_pitch).
+// =============================================================================
+
+// ---- 50 MHz oscillator (also the EMCCLK ball; PR1014 is the known warning) --
+IO_LOC  "clk" V22;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// ---- telemetry UART TX : J9 pin 11 -----------------------------------------
+IO_LOC  "uart_tx_pin" P19;
+IO_PORT "uart_tx_pin" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// ---- J8 (PMOD1) free pins --------------------------------------------------
+IO_LOC  "pin[0]" AA19;   // J8-5
+IO_PORT "pin[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[1]" AB20;   // J8-6
+IO_PORT "pin[1]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[2]" AA20;   // J8-7
+IO_PORT "pin[2]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[3]" AA21;   // J8-8
+IO_PORT "pin[3]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[4]" AB21;   // J8-9
+IO_PORT "pin[4]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[5]" AB22;   // J8-10
+IO_PORT "pin[5]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[6]" Y21;    // J8-11
+IO_PORT "pin[6]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// ---- J9 (PMOD0) free pins --------------------------------------------------
+IO_LOC  "pin[7]"  R18;   // J9-5
+IO_PORT "pin[7]"  IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[8]"  T18;   // J9-6
+IO_PORT "pin[8]"  IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[9]"  P16;   // J9-7
+IO_PORT "pin[9]"  IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[10]" R17;   // J9-8
+IO_PORT "pin[10]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[11]" T21;   // J9-9
+IO_PORT "pin[11]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pin[12]" R19;   // J9-12
+IO_PORT "pin[12]" IO_TYPE=LVCMOS33 PULL_MODE=UP;

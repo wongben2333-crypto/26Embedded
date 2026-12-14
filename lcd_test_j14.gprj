@@ -39,7 +39,6 @@
         <File path="rtl/io/touch_notes.v" type="file.verilog" enable="1"/>
         <File path="rtl/io/uart_rx.v" type="file.verilog" enable="1"/>
         <File path="rtl/io/uart_tx.v" type="file.verilog" enable="1"/>
-        <File path="rtl/ui/font16x16_rom.v" type="file.verilog" enable="1"/>
         <File path="rtl/ui/lcd_subsystem_j14.v" type="file.verilog" enable="1"/>
         <File path="rtl/ui/lcd_ui.v" type="file.verilog" enable="1"/>
         <File path="rtl/ui/lissajous_engine.v" type="file.verilog" enable="1"/>

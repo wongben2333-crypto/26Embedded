@@ -1,0 +1,86 @@
+// =============================================================================
+//  hw_inputs.cst -- integrated input bring-up (13 keys + 6 photo + 2 ToF)
+//
+//  key[0..12]  : J13 pins 1..10,13,14,15  (SDRAM0_D0..D7, D15, D14, D13)
+//  photo[0..5] : J13 pins 16..21          (SDRAM0_D12, D11, D10, D9, D8, A12)
+//  ToF A       : SCL AB22 (J8-10), SDA Y21 (J8-11)
+//  ToF B       : SCL AA21 (J8-8),  SDA AB21 (J8-9)
+//  TX          : P19 (J9-11)
+//
+//  J13 pin 11 = 5V_Peripheral -- MUST stay unconnected.
+//  J13 pin 20 = SDRAM0_CLK (B17): used here as a plain slow input.
+// =============================================================================
+
+IO_LOC  "clk" V22;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC  "uart_tx_pin" P19;
+IO_PORT "uart_tx_pin" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// ---- keys: J13 1..10, 13, 14, 15 -------------------------------------------
+IO_LOC  "in_raw[0]"  E14;
+IO_PORT "in_raw[0]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[1]"  E13;
+IO_PORT "in_raw[1]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[2]"  C15;
+IO_PORT "in_raw[2]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[3]"  C14;
+IO_PORT "in_raw[3]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[4]"  B13;
+IO_PORT "in_raw[4]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[5]"  C13;
+IO_PORT "in_raw[5]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[6]"  A14;
+IO_PORT "in_raw[6]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[7]"  A13;
+IO_PORT "in_raw[7]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[8]"  B16;
+IO_PORT "in_raw[8]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[9]"  B15;
+IO_PORT "in_raw[9]"  IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[10]" A16;
+IO_PORT "in_raw[10]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[11]" A15;
+IO_PORT "in_raw[11]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[12]" A20;
+IO_PORT "in_raw[12]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+
+// ---- photoelectric: J13 16..21 ---------------------------------------------
+IO_LOC  "in_raw[13]" B20;
+IO_PORT "in_raw[13]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC  "in_raw[14]" A21;
+IO_PORT "in_raw[14]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC  "in_raw[15]" B21;
+IO_PORT "in_raw[15]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC  "in_raw[16]" B18;
+IO_PORT "in_raw[16]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC  "in_raw[17]" B17;
+IO_PORT "in_raw[17]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_LOC  "in_raw[18]" C17;
+IO_PORT "in_raw[18]" IO_TYPE=LVCMOS33 PULL_MODE=NONE BANK_VCCIO=3.3;
+
+// ---- EC11 #1: A/B + push (J13 22,23,26) ------------------------------------
+IO_LOC  "in_raw[19]" D17;   // J13-22  SDRAM0_A11
+IO_PORT "in_raw[19]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[20]" A19;   // J13-23  SDRAM0_A7
+IO_PORT "in_raw[20]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[23]" D14;   // J13-26  SDRAM0_A6  (enc1 push)
+IO_PORT "in_raw[23]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+
+// ---- EC11 #2: A/B + push (J13 24,25,27) ------------------------------------
+IO_LOC  "in_raw[21]" A18;   // J13-24  SDRAM0_A8
+IO_PORT "in_raw[21]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[22]" D15;   // J13-25  SDRAM0_A5
+IO_PORT "in_raw[22]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+IO_LOC  "in_raw[24]" D16;   // J13-27  SDRAM0_~WE (enc2 push)
+IO_PORT "in_raw[24]" IO_TYPE=LVCMOS33 PULL_MODE=UP BANK_VCCIO=3.3;
+
+// ---- ToF buses -------------------------------------------------------------
+IO_LOC  "scl_a" AB22;
+IO_PORT "scl_a" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "sda_a" Y21;
+IO_PORT "sda_a" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "scl_b" AA21;
+IO_PORT "scl_b" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "sda_b" AB21;
+IO_PORT "sda_b" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
